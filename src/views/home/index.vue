@@ -220,8 +220,18 @@
             </div>
           </el-col>
         </el-row>
+        
       </el-col>
     </el-row>
+    <el-row :gutter="10">
+          <el-col :span="24">
+            <div class="grid-content">
+              <el-card style="height: 415px">
+                <KLine  />
+              </el-card>
+            </div>
+          </el-col>
+        </el-row>
   </div>
 </template>
 
@@ -232,6 +242,7 @@ import { useUserStore } from "@/stores/user";
 import Line from "./components/echarts/line/index.vue";
 import Pie from "./components/echarts/pie/index.vue";
 import Bar from "./components/echarts/bar/index.vue";
+import KLine from "./components/echarts/KLine/index.vue";
 
 import { getBrands } from "@/api/brands";
 

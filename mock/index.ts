@@ -1,6 +1,6 @@
 // import Mock from "mockjs";
 
-import request from "@/utils/request.ts";
+import {request} from "@/utils/request.js";
 import MockAdapter from "axios-mock-adapter"; //引入axios-mock-adapter
 const Mock = new MockAdapter(request, { delayResponse: 1000 }); //创建MockAdapter实例，传入axios实例
 

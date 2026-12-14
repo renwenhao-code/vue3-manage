@@ -11,8 +11,13 @@ export default defineConfig({
       "@": resolve(__dirname, "src"),
     },
   },
-  base: "rwh-github.github.io/manage3",
+  // base: "rwh-github.github.io/manage3",
   server: {
     open: false, // 自动打开浏览器
+    proxy: {
+      "/gold": {
+        target: "http://127.0.0.1:3000",
+      },
+    },
   },
 });
