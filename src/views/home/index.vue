@@ -68,6 +68,7 @@
               </el-row>
             </el-col>
           </el-row>
+          <el-row :gutter="10"></el-row>
         </template>
       </el-skeleton>
     </div>
