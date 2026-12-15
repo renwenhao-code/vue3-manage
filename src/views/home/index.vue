@@ -68,12 +68,17 @@
               </el-row>
             </el-col>
           </el-row>
-          <el-row :gutter="10"></el-row>
+          <el-row :gutter="10">
+            <el-skeleton-item
+              variant="rect"
+              style="height: 415px; width: 100%"
+            />
+          </el-row>
         </template>
       </el-skeleton>
     </div>
     <!-- 上部分：左中右三列布局 -->
-    <el-row v-else :gutter="10">
+    <el-row v-if="!loading" :gutter="10">
       <el-col :span="8">
         <el-row :gutter="10" class="user-info-column">
           <el-col :span="8">
@@ -221,18 +226,17 @@
             </div>
           </el-col>
         </el-row>
-        
       </el-col>
     </el-row>
-    <el-row :gutter="10">
-          <el-col :span="24">
-            <div class="grid-content">
-              <el-card style="height: 415px">
-                <KLine  />
-              </el-card>
-            </div>
-          </el-col>
-        </el-row>
+    <el-row v-if="!loading" :gutter="10">
+      <el-col :span="24">
+        <div class="grid-content">
+          <el-card style="height: 415px">
+            <KLine v-if="kLineData.length > 0" :kLineData="kLineData" />
+          </el-card>
+        </div>
+      </el-col>
+    </el-row>
   </div>
 </template>
 
@@ -247,6 +251,8 @@ import KLine from "./components/echarts/KLine/index.vue";
 
 import { getBrands } from "@/api/brands";
 
+import { getKlineDataMock } from "@/api/kLine.js";
+
 import type { Brand, BrandList, ApiResponse } from "@/type";
 
 // 使用用户信息的store
@@ -258,11 +264,16 @@ const tableData = ref<Brand[] | undefined>(undefined);
 // 添加loading状态变量
 const loading = ref(true);
 
+// 定义kLineData数据
+const kLineData = ref([]);
+
 //页面挂载完毕后获取品牌数据
 onMounted(async () => {
   try {
     loading.value = true; // 开始加载
     const response = await getBrands();
+    const klineResponse = await getKlineDataMock();
+    kLineData.value = klineResponse.data;
     tableData.value = response.data;
   } catch (error: string | any) {
     console.error("获取品牌数据失败：", error);
@@ -309,6 +320,7 @@ const annualTotalSales = computed(() => {
   overflow-y: scroll;
   height: 100vh;
   min-width: 1190px;
+  padding:50px
 }
 .el-row {
   margin-bottom: 20px;

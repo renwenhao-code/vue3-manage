@@ -3,15 +3,21 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount, computed } from "vue";
+import { ref, onMounted, onBeforeUnmount, computed, defineProps } from "vue";
 import * as echarts from "echarts";
 import { realRequest } from "@/utils/request";
 import { useKlineHandle } from "./composables/chartUtils";
 import { useEchartConfig } from "./composables/chartConfig";
 
+const prop = defineProps({
+  kLineData: {
+    require: true,
+  },
+});
+
 const chartRef = ref(null); //获取图标DOM
 let chartInstance = null; //图表实例
-const KLineData = ref([]); //K线基础数据
+const myKLineData = ref([]); //K线基础数据
 
 const days = ref([]); //日线
 const weeks = ref([]); //周线
@@ -19,7 +25,7 @@ const months = ref([]); //月线
 // 使用组合式函数
 const { splitData, updateKlineData } = useKlineHandle(days, weeks, months);
 const { initChart } = useEchartConfig(
-  KLineData,
+  myKLineData,
   days,
   weeks,
   months,
@@ -30,7 +36,7 @@ onMounted(async () => {
   chartInstance = echarts.init(chartRef.value);
   try {
     //获取基础数据
-    await getBaseData();
+    myKLineData.value=[...prop.kLineData]
     //初始化图表
     initChart(chartInstance);
     // 监听图表点击事件并更新数据
