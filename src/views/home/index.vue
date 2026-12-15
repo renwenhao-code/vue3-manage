@@ -320,7 +320,7 @@ const annualTotalSales = computed(() => {
   overflow-y: scroll;
   height: 100vh;
   min-width: 1190px;
-  padding:50px 0px
+  padding: 0px 0 50px 0px
 }
 .el-row {
   margin-bottom: 20px;
