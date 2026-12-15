@@ -30,16 +30,17 @@ export function setupRouterGuard(router: Router) {
       }
     }
 
-    const hasDynamicRoute = asyncRoutes.some(
+    let hasDynamicRoute = asyncRoutes.some(
       (route) => route.name && router.hasRoute(route.name),
     );
 
     if (!hasDynamicRoute) {
+      
       const accessRoutes = filterAsyncRoutes(asyncRoutes, roles);
       accessRoutes.forEach((route) => router.addRoute(route));
        return { path: to.fullPath, replace: true };
     }
-
+    
     return;
   });
 }

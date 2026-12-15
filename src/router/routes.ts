@@ -1,23 +1,21 @@
 // routes.ts
 import type { RouteRecordRaw } from "vue-router";
 
-
 export const publicRoutes: Array<RouteRecordRaw> = [
   {
     path: "/login",
     name: "login",
     component: () => import("@/views/login/index.vue"),
   },
-  
 ];
-
 
 export const asyncRoutes: Array<RouteRecordRaw> = [
   // 保持原有路由配置不变
+  
   {
     path: "/",
     name: "layout",
-    redirect: "/home",
+    redirect: "home",
     component: () => import("@/layout/index.vue"),
     meta: { roles: ["admin", "editor", "user"] },
     children: [
@@ -91,6 +89,7 @@ export const asyncRoutes: Array<RouteRecordRaw> = [
       },
     ],
   },
+
   {
     path: "/:pathMatch(.*)*",
     name: "notFound",
@@ -98,6 +97,3 @@ export const asyncRoutes: Array<RouteRecordRaw> = [
     meta: { roles: ["admin", "editor", "user"] },
   },
 ];
-
-
-
