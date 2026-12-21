@@ -72,7 +72,6 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import type { Product } from "@/type/index";
-import { ElMessage, ElMessageBox } from "element-plus";
 import { useProductsStore } from "@/stores/products.ts";
 // import BaseButton from "@/components/baseButton/index.vue";
 //定义自定义事件

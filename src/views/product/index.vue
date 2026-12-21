@@ -63,7 +63,6 @@
 
 <script lang="ts" setup>
 import { computed, ref, onMounted, watch } from "vue";
-import { ElMessage, ElMessageBox } from "element-plus";
 import MessageBoxPup from "./components/messageBox/index.vue";
 import { useProductsStore } from "@/stores/products.ts";
 import type { Product, ApiResponse } from "@/type/index";

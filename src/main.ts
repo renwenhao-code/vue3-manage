@@ -3,8 +3,6 @@ import { createApp } from "vue";
 import App from "./App.vue";
 import "./style.css";
 import '@/assets/css/main.css'
-import ElementPlus from "element-plus";
-import "element-plus/dist/index.css";
 import { createPinia } from "pinia";
 import Router from "./router";
 import * as ElementPlusIconsVue from "@element-plus/icons-vue";
@@ -20,7 +18,6 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 app.component("BaseButton", BaseButton);
 const pinia = createPinia();
 
-app.use(ElementPlus);
 app.use(pinia);
 app.use(Router);
 app.mount("#app");
