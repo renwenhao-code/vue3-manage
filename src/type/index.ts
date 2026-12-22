@@ -1,8 +1,8 @@
 // @/type.ts
 // 定义用户信息接口
 export interface UserInfo {
-  name: string;
-  password: string;
+  name?: string;
+  password?: string;
   roles?: string[];
   introduction?: string;
   avatar?: string;
@@ -42,15 +42,15 @@ export interface BrandList {
 //定义商品列表接口
 
 export interface Product {
-  id: string;
-  name: string;
-  price: number;
-  originalPrice: number;
-  stock: number;
-  category: string;
-  description: string;
-  image: string;
-  rating: number;
-  sales: number;
-  createTime: string;
+  id?: string;
+  name?: string;
+  price?: number;
+  originalPrice?: number;
+  stock?: number;
+  category?: string;
+  description?: string;
+  image?: string;
+  rating?: number;
+  sales?: number;
+  createTime?: string;
 }

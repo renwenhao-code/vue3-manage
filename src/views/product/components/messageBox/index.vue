@@ -72,7 +72,7 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import type { Product } from "@/type/index";
-import { useProductsStore } from "@/stores/products.ts";
+import { useProductsStore } from "@/stores/products.js";
 // import BaseButton from "@/components/baseButton/index.vue";
 //定义自定义事件
 const emits = defineEmits(["custom-event-getProduct"]);

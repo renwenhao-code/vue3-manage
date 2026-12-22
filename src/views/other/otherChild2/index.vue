@@ -1,5 +1,5 @@
 <template>
-  <div>otherchild1</div>
+  <div>otherchild2</div>
 </template>
  
 <script setup>

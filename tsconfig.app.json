@@ -1,36 +1,26 @@
-
 {
-  "extends": "@vue/tsconfig/tsconfig.json",
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
   "compilerOptions": {
-    "baseUrl": "./",
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "types": [
+      "vite/client"
+    ],
+    "allowArbitraryExtensions": true,
+    /* Linting */
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
     "paths": {
       "@/*": [
-        "src/*"
-      ]
-    },
-    "verbatimModuleSyntax": true,
-    // "target": "ESNext",
-    // "module": "ESNext",
-    // "moduleResolution": "node",
-    // // "moduleResolution": "bundler",
-    // "esModuleInterop": true,
-    // "allowSyntheticDefaultImports": true,
-    // "types": [
-    //   "element-plus/global"
-    // ],
-    // "skipLibCheck": true,
-    
-    
-    // "allowJs": true,
-    // "jsx": "preserve"
+        "./src/*"
+      ],
+    }
   },
   "include": [
-    "src/**/*",
+    "src/**/*.ts",
+    "src/**/*.tsx",
     "src/**/*.vue",
-    "env.d.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist"
+    "mock/**/*.ts"
   ]
 }

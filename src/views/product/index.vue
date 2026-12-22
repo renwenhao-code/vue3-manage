@@ -64,7 +64,7 @@
 <script lang="ts" setup>
 import { computed, ref, onMounted, watch } from "vue";
 import MessageBoxPup from "./components/messageBox/index.vue";
-import { useProductsStore } from "@/stores/products.ts";
+import { useProductsStore } from "@/stores/products.js";
 import type { Product, ApiResponse } from "@/type/index";
 //表格数据收集
 const tableData = ref<Product[]>([]);
@@ -107,11 +107,14 @@ const search = ref("");
 // 实现筛选效果，当用户搜索时在全部数据中进行搜索
 const filterTableData = computed(() => {
   if (search.value !== "") {
-    const filterData = tableData.value.filter(
-      (data: Product) =>
-        !search.value ||
-        data.name.toLowerCase().includes(search.value.toLowerCase()),
-    );
+    const filterData = tableData.value.filter((data: Product) => {
+      if (data.name) {
+        return (
+          !search.value ||
+          data.name.toLowerCase().includes(search.value.toLowerCase())
+        );
+      }
+    });
     total.value = filterData.length;
     return filterData;
   } else {
@@ -144,6 +147,7 @@ const handleDelete = async (index: number, row: Product) => {
     .then(async () => {
       // 确认删除的后续操作
       // 发送删除请求
+      if (!row.id) return;
       await storeDeleteProductById(row.id)
         .then((res: any) => {
           ElMessage({
